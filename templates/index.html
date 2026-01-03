@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12 text-center">
+        <h1 class="section-title">Top 50 Books</h1>
+        <p class="text-muted">Discover the most popular books based on user ratings</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for i in range(book_name|length) %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 border-0">
+                <div class="overflow-hidden position-relative">
+                    <img class="card-img-top w-100" src="{{ image[i] }}" alt="{{ book_name[i] }}">
+                    <div class="position-absolute top-0 end-0 p-2">
+                        <span class="rating-badge shadow">{{ "%.1f"|format(rating[i]) }}</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title text-truncate" title="{{ book_name[i] }}">{{ book_name[i] }}</h5>
+                    <p class="card-text mb-3 small">{{ author[i] }}</p>
+                    <div class="mt-auto pt-3 border-top border-secondary border-opacity-10 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small"><i class="fas fa-users me-1"></i>{{ votes[i] }} votes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mb-5">
+    <div class="col-lg-8 text-center">
+        <h1 class="section-title">Recommend Books</h1>
+        <p class="text-muted mb-4">Enter a book you like, and we'll suggest similar ones.</p>
+        <div class="card border-0 p-4 shadow-lg">
+            <form action="/recommend_books" method="post">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-transparent border-end-0 text-muted">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    <input name="user_input" type="text" class="form-control border-start-0 ps-0" placeholder="Enter a book name..." required style="background-color: var(--bg-input);">
+                    <button type="submit" class="btn btn-primary px-4">
+                        Recommend
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% if message %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="alert alert-warning text-center shadow-sm" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ message }}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if data %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h3 class="mb-4 text-white position-relative d-inline-block">
+            Recommended for you
+            <div style="height: 3px; width: 40px; background: var(--primary); margin-top: 5px; border-radius: 2px;"></div>
+        </h3>
+    </div>
+</div>
+<div class="row g-4">
+    {% for i in data %}
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100 border-0">
+                <div class="overflow-hidden">
+                    <img class="card-img-top w-100" src="{{i[2]}}" alt="{{i[0]}}">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title text-truncate" title="{{i[0]}}">{{i[0]}}</h5>
+                    <p class="card-text small text-muted mb-0">{{i[1]}}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endblock %}
